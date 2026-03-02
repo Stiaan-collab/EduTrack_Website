@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EduTrack — support</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <script defer src="dashboard.js"></script>
+
+    <style>
+      body {
+        background-color: #ffffff;
+      }
+
+      .et-sidebar {
+        width: 250px;
+        background: #111;
+        color: #fff;
+        flex-shrink: 0;
+        padding: 20px;
+      }
+      .content-area {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 60vh;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+
+      .module-card {
+        max-width: 500px;
+        width: 100%;
+      }
+
+      .topbar h2 {
+        margin: 0;
+        font-size: 22px;
+        color: rgb(255, 123, 0);
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="et-sidebar">
+      <div class="brand"><img src="./images/Logo.png" alt="logo" /></div>
+      <nav class="nav">
+        <a href="dashboard.html" class="nav-item"
+          ><i class="fa fa-home"></i><span>Dashboard</span></a
+        >
+        <a href="downloads.html" class="nav-item"
+          ><i class="fa fa-download"></i><span>Downloads</span></a
+        >
+        <a href="uploads.html" class="nav-item"
+          ><i class="fa fa-upload"></i><span>Uploads</span></a
+        >
+        <a href="resources.html" class="nav-item"
+          ><i class="fa fa-box"></i><span>Resources</span></a
+        >
+        <a href="contact.html" class="nav-item active"
+          ><i class="fa fa-wrench"></i><span>Support</span></a
+        >
+        <div class="nav-section">ACCOUNT PAGES</div>
+        <a href="profile.html" class="nav-item"
+          ><i class="fa fa-user"></i><span>Profile</span></a
+        >
+      </nav>
+    </aside>
+
+    <main class="et-main">
+      <header class="topbar">
+        <div class="breadcrumbs">
+          <small>Pages / Supportt</small>
+          <h2>Support</h2>
+        </div>
+      </header>
+
+      <section class="content-area">
+        <div class="module-card">
+          <h4>Contact Support</h4>
+          <p>
+            If you need help email
+            <a href="mailto:support@example.com">support@example.com</a>.
+          </p>
+
+          <form id="contactForm">
+            <div class="form-row">
+              <label>Message</label>
+              <textarea
+                id="contactMessage"
+                rows="4"
+                class="form-control"
+              ></textarea>
+            </div>
+            <div class="form-row">
+              <button class="btn-primary" type="submit">Send</button>
+            </div>
+          </form>
+          <div
+            id="contactMsg"
+            class="alert"
+            style="display: none; margin-top: 12px"
+          ></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

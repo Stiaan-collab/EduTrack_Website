@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EduTrack — Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700,800" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="dashboard.css">
+
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      background: #ffffff;
+      color: #000000;
+      margin: 0;
+      padding: 0;
+    }
+
+    .main-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .et-sidebar {
+      width: 250px;
+      background: #111;
+      color: #fff;
+      flex-shrink: 0;
+      padding: 20px;
+    }
+
+    
+    .et-main {
+      flex-grow: 1;
+      padding: 30px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+   
+    .welcome-heading {
+      font-family:sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: #000000;
+      padding: 20px;
+      margin-bottom: 70px;
+      text-align: center;
+      width: 100%;
+    }
+
+   
+    .modules-area {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center; 
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .calendar,
+    .events {
+      flex: 1;
+      max-width: 420px;
+      min-width: 280px;
+      background: #1a1a1a;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .calendar h4,
+    .events h4 {
+      color: #ffffff;
+      font-size:40px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    
+    .calendar table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+    }
+
+    .calendar th,
+    .calendar td {
+      padding: 14px 10px;
+      border: 1px solid #222;
+      border-radius: 8px;
+    }
+
+    .calendar th {
+      color: #ff9f1a;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .calendar td {
+      color: #ccc;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      height: 50px;
+      vertical-align: middle;
+    }
+
+    .calendar td.today {
+      background: #ff9f1a;
+      color: #000;
+      font-weight: 700;
+    }
+
+    .calendar td:hover {
+      background: #ff6200;
+      color: #000;
+      border-radius: 8px;
+    }
+
+    div.events{
+      box-shadow: 0px 4px 10px rgb(0, 0, 0);
+    }
+
+    div.calendar{
+      box-shadow: 0px 4px 10px rgb(0, 0, 0);
+    }
+
+    .event-item {
+      color: #ccc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 10px;
+      border-bottom: 1px solid #ff6200;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .event-item:last-child {
+      border-bottom: none;
+    }
+
+    .event-item:hover {
+      background: #ff6200;
+      color: #000;
+      border-radius: 8px;
+    }
+
+    /* Quick links */
+    .quick-links {
+      margin-top: 30px;
+    }
+
+    .quick-links h5 {
+      color: #ffffff;
+      font-size: 25px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .quick-links ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .quick-links li {
+      margin-bottom: 12px;
+    }
+
+    .quick-links a {
+      text-decoration: none;
+      color: #ff9f1a;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .quick-links a:hover {
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media(max-width:1000px) {
+      .modules-area {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .welcome-heading {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main-wrapper">
+
+    <aside class="et-sidebar">
+      <div class="brand"><img src="./images/Logo.png" alt="logo"></div>
+      <nav class="nav">
+        <a href="dashboard.html" class="nav-item active"><i class="fa fa-home"></i><span>Dashboard</span></a>
+        <a href="downloads.html" class="nav-item"><i class="fa fa-download"></i><span>Downloads</span></a>
+        <a href="uploads.html" class="nav-item"><i class="fa fa-upload"></i><span>Uploads</span></a>
+        <a href="resources.html" class="nav-item"><i class="fa fa-box"></i><span>Resources</span></a>
+        <a href="contact.html" class="nav-item"><i class="fa fa-wrench"></i><span>Support</span></a>
+        <div class="nav-section">ACCOUNT PAGES</div>
+        <a href="profile.html" class="nav-item"><i class="fa fa-user"></i><span>Profile</span></a>
+      </nav>
+    </aside>
+
+    <main class="et-main">
+
+      <div class="welcome-heading">
+        Welcome to EduTrack Dashboard
+      </div>
+
+      <!-- Calendar + Events Section -->
+      <section class="modules-area">
+
+        <div class="calendar">
+          <h4>Student Calendar</h4>
+          <table>
+            <tr>
+              <th>Sun</th>
+              <th>Mon</th>
+              <th>Tue</th>
+              <th>Wed</th>
+              <th>Thu</th>
+              <th>Fri</th>
+              <th>Sat</th>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
+              <td>1</td>
+              <td>2</td>
+              <td>3</td>
+              <td>4</td>
+              <td>5</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>7</td>
+              <td>8</td>
+              <td class="today">9</td>
+              <td>10</td>
+              <td>11</td>
+              <td>12</td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>14</td>
+              <td>15</td>
+              <td>16</td>
+              <td>17</td>
+              <td>18</td>
+              <td>19</td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>21</td>
+              <td>22</td>
+              <td>23</td>
+              <td>24</td>
+              <td>25</td>
+              <td>26</td>
+            </tr>
+            <tr>
+              <td>27</td>
+              <td>28</td>
+              <td>29</td>
+              <td>30</td>
+              <td>31</td>
+              <td></td>
+              <td></td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="events">
+          <h4>Upcoming Events</h4>
+          <div class="upcoming-events"></div>
+
+          <div class="quick-links">
+            <h5>Quick Links</h5>
+            <ul>
+              <li><a href="downloads.html">Download Resources</a></li>
+              <li><a href="uploads.html">Upload Assignment</a></li>
+              <li><a href="resources.html">Module Materials</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const calendar = document.querySelector(".calendar table");
+      const eventsContainer = document.querySelector(".events");
+
+      const today = new Date();
+      const currentDay = today.getDate();
+
+      let storedEvents = JSON.parse(localStorage.getItem("calendarEvents") || "{}");
+
+      function renderEvents() {
+        calendar.querySelectorAll("td").forEach(td => {
+          td.classList.remove("today");
+          td.querySelectorAll(".event-dot").forEach(dot => dot.remove());
+          const day = td.textContent.trim();
+
+          if (day) {
+            if (parseInt(day) === currentDay) {
+              td.classList.add("today");
+            }
+
+            if (storedEvents[day]) {
+              storedEvents[day].forEach(ev => {
+                const dot = document.createElement("div");
+                dot.classList.add("event-dot");
+                dot.title = ev;
+                dot.style.background = "#ff6200";
+                dot.style.width = "6px";
+                dot.style.height = "6px";
+                dot.style.borderRadius = "50%";
+                dot.style.margin = "2px auto 0";
+                td.appendChild(dot);
+              });
+            }
+          }
+        });
+
+        const quickLinks = eventsContainer.querySelector(".quick-links");
+        eventsContainer.querySelectorAll(".event-item").forEach(el => {
+          if (!el.classList.contains("quick-links")) el.remove();
+        });
+
+        Object.keys(storedEvents).sort((a, b) => a - b).forEach(day => {
+          storedEvents[day].forEach(ev => {
+            const eventItem = document.createElement("div");
+            eventItem.classList.add("event-item");
+            eventItem.innerHTML = `<span>${ev}</span><span>Nov ${day}</span>`;
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Delete";
+            deleteBtn.style.background = "#ff6200";
+            deleteBtn.style.color = "#000";
+            deleteBtn.style.border = "none";
+            deleteBtn.style.borderRadius = "5px";
+            deleteBtn.style.padding = "2px 6px";
+            deleteBtn.style.cursor = "pointer";
+            deleteBtn.style.marginLeft = "10px";
+            deleteBtn.addEventListener("click", () => {
+              storedEvents[day] = storedEvents[day].filter(e => e !== ev);
+              if (storedEvents[day].length === 0) delete storedEvents[day];
+              localStorage.setItem("calendarEvents", JSON.stringify(storedEvents));
+              renderEvents();
+            });
+
+            eventItem.appendChild(deleteBtn);
+            eventsContainer.insertBefore(eventItem, quickLinks);
+          });
+        });
+      }
+
+      renderEvents();
+
+      calendar.querySelectorAll("td").forEach(td => {
+        const day = td.textContent.trim();
+        if (day) {
+          td.addEventListener("click", () => {
+            const input = prompt("Enter a new event for Nov " + day + ":");
+            if (!input) return;
+            if (!storedEvents[day]) storedEvents[day] = [];
+            storedEvents[day].push(input);
+            localStorage.setItem("calendarEvents", JSON.stringify(storedEvents));
+            renderEvents();
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>

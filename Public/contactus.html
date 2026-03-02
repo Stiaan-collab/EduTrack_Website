@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduTrack — Contact Us</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background-color: #0e0e0e;
+        font-family: "Inter", sans-serif;
+        color: #fff;
+      }
+
+      .custom-navbar {
+        background-color: #111;
+        padding: 15px 20px;
+      }
+
+      .custom-navbar .dropdown-menu {
+        background-color: #1a1a1a;
+        border: 1px solid #333;
+      }
+
+      .custom-navbar .dropdown-item {
+        color: #ccc;
+      }
+
+      .custom-navbar .dropdown-item:hover {
+        background-color: #ff9f1a;
+        color: #000;
+      }
+
+      .custom-navbar .nav-link {
+        color: #fff !important;
+        font-weight: 500;
+      }
+
+      .custom-navbar .nav-link:hover {
+        color: #ffa500 !important;
+      }
+
+      .custom-navbar img {
+        height: 55px;
+      }
+
+      header {
+        background: linear-gradient(to bottom right, #111, #222);
+        border-bottom: 2px solid #ffa500;
+      }
+
+      header h1 {
+        color: #ff8c00;
+        font-size: 3rem;
+        font-weight: 700;
+      }
+
+      header p {
+        font-size: 1.2rem;
+        color: #ddd;
+      }
+
+      .card {
+        background-color: #1a1a1a;
+        border: 1px solid #2a2a2a;
+        border-radius: 10px;
+      }
+
+      .card h3 {
+        color: #ffa500;
+        font-weight: 600;
+      }
+
+      .form-control {
+        background-color: #121212;
+        border: 1px solid #333;
+        color: #fff;
+        padding: 12px;
+      }
+
+      .form-control:focus {
+        background-color: #1b1b1b;
+        border-color: #ffa500;
+        box-shadow: 0 0 5px rgba(255, 165, 0, 0.6);
+        color: #fff;
+      }
+
+      .form-label {
+        color: white;
+        font-weight: 500;
+      }
+
+      /* Send Button */
+      .btn-warning {
+        background-color: #ffa500;
+        border: none;
+        font-weight: 600;
+        padding: 12px;
+      }
+
+      .btn-warning:hover {
+        background-color: #000;
+        color: #ff9500;
+        box-shadow: 0 0 12px rgba(255, 159, 26, 0.7);
+        transform: translateY(-2px);
+      }
+
+      /* Overall spacing */
+      .container {
+        padding-bottom: 60px;
+      }
+
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2.3rem;
+        }
+
+        .navbar img {
+          height: 45px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg custom-navbar">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <img src="./images/Logo.png" alt="EduTrack Logo" />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#about">About</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                Services
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="./courses.html">Courses</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="./admisions.html"
+                    >Admissions</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="d-flex">
+            <a href="login.html" class="btn btn-outline-warning me-2">Login</a>
+            <a href="register.html" class="btn btn-warning">Register</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <header class="py-5 text-center text-light" style="background: #111">
+      <h1>Contact Us</h1>
+      <p class="lead">
+        We’d love to hear from you! Get in touch with our team.
+      </p>
+    </header>
+
+    <!-- CONTACT FORM -->
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="card shadow-lg p-4">
+            <h3 class="text-center mb-4">Send us a Message</h3>
+
+            <form id="contactForm">
+              <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" required />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" required />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" rows="5" required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-warning w-100">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="./Contactus.js"></script>
+  </body>
+</html>

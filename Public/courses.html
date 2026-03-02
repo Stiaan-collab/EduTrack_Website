@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduTrack — Courses</title>
+
+  <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+    rel="stylesheet"
+  >
+
+  <style>
+
+body {
+    background-color: #0d0d0d;
+    color: #fff;
+    font-family: "Inter", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+
+* {
+    transition: 0.3s ease;
+}
+
+
+.custom-navbar {
+    background-color: #111;
+    padding: 15px 25px;
+    border-bottom: 1px solid #222;
+}
+
+.custom-navbar .navbar-brand img {
+    height: 55px;
+    width: auto;
+}
+
+.custom-navbar .nav-link {
+    color: #ccc;
+    font-weight: 500;
+    margin-right: 15px;
+}
+
+.custom-navbar .nav-link:hover {
+    color: #ff9500;
+}
+
+.custom-navbar .dropdown-menu {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+}
+
+.custom-navbar .dropdown-item {
+    color: #ccc;
+}
+
+.custom-navbar .dropdown-item:hover {
+    background-color: #ff9f1a;
+    color: #000;
+}
+
+
+header {
+    background-color: #111;
+    border-bottom: 2px solid #222;
+}
+
+header h1 {
+    color: #ff9f1a;
+    font-size: 3rem;
+}
+
+header p {
+    color: #bbb;
+}
+
+
+.course-card {
+    background-color: #1a1a1a;
+    border: 1px solid #222;
+    border-radius: 14px;
+    padding: 25px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 0 8px rgba(255, 165, 0, 0.1);
+}
+
+.course-card h3 {
+    color: #ff9f1a;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.course-card p {
+    color: #ccc;
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 18px #ff9f1a(255, 165, 0, 0.35);
+}
+
+
+.btn-warning {
+    background-color: #ff9f1a;
+    border: none;
+    color: #000;
+    padding: 10px 20px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.btn-warning:hover {
+    background-color: #000;          
+    color: #ff9500;
+    box-shadow: 0 0 12px rgba(255, 159, 26, 0.7); 
+    transform: translateY(-2px);
+}
+
+
+
+@media (max-width: 768px) {
+    .custom-navbar .navbar-brand img {
+        height: 45px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .course-card {
+        padding: 20px;
+    }
+}
+
+/* =============== SCROLLBAR (Optional, looks cleaner dark) =============== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ff9f1a;
+    border-radius: 10px;
+}
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" href="index.html">
+      <img src="./images/Logo.png" alt="EduTrack Logo">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contactus.html">Contact Us</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-warning" href="#" role="button" data-bs-toggle="dropdown">
+            Services
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="courses.html">Courses</a></li>
+            <li><a class="dropdown-item" href="./admisions.html">Admissions</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="d-flex">
+        <a href="login.html" class="btn btn-outline-warning me-2">Login</a>
+        <a href="register.html" class="btn btn-warning">Register</a>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<header class="py-5 text-center text-light" style="background:#111;">
+  <h1 class="fw-bold">Our IT Courses</h1>
+  <p class="lead text-secondary">World-class programs designed for the future of technology</p>
+</header>
+
+<!-- COURSES SECTION -->
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- Course 1 -->
+    <div class="col-md-4">
+      <div class="card course-card p-3 shadow-lg">
+        <h3 class="text-warning">Software Engineering</h3>
+        <p>Learn full-stack development, system design, problem-solving and modern programming languages such as Python, JavaScript and Java.</p>
+        <a href="contactus.html" class="btn btn-warning w-100">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Course 2 -->
+    <div class="col-md-4">
+      <div class="card course-card p-3 shadow-lg">
+        <h3 class="text-warning">Cybersecurity</h3>
+        <p>Master ethical hacking, penetration testing, network defense strategies, digital forensics and cyber-risk management.</p>
+        <a href="contactus.html" class="btn btn-warning w-100">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Course 3 -->
+    <div class="col-md-4">
+      <div class="card course-card p-3 shadow-lg">
+        <h3 class="text-warning">Data Science &amp; AI</h3>
+        <p>Learn machine learning, big data, neural networks, Python data analytics and AI-powered automation systems.</p>
+        <a href="contactus.html" class="btn btn-warning w-100">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Course 4 -->
+    <div class="col-md-4">
+      <div class="card course-card p-3 shadow-lg">
+        <h3 class="text-warning">Cloud Computing</h3>
+        <p>Specialize in AWS, Microsoft Azure, DevOps, virtualization, infrastructure automation and cloud security.</p>
+        <a href="contactus.html" class="btn btn-warning w-100">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Course 5 -->
+    <div class="col-md-4">
+      <div class="card course-card p-3 shadow-lg">
+        <h3 class="text-warning">IT Support &amp; Networking</h3>
+        <p>Learn network infrastructure, IT troubleshooting, hardware systems, Linux administration and Cisco routing.</p>
+        <a href="contactus.html" class="btn btn-warning w-100">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Course 6 -->
+    <div class="col-md-4">
+      <div class="card course-card p-3 shadow-lg">
+        <h3 class="text-warning">Game Development</h3>
+        <p>Build games using Unity, Unreal Engine and C#. Learn 3D modeling, game physics, animation and world building.</p>
+        <a href="contactus.html" class="btn btn-warning w-100">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Course 7 -->
+    <div class="col-md-4">
+      <div class="card course-card p-3 shadow-lg">
+        <h3 class="text-warning">Artificial Intelligence Engineering</h3>
+        <p>Deep dive into AI automation, agent systems, reinforcement learning, NLP and advanced machine learning pipelines.</p>
+        <a href="contactus.html" class="btn btn-warning w-100">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Course 8 -->
+    <div class="col-md-4">
+      <div class="card course-card p-3 shadow-lg">
+        <h3 class="text-warning">UI/UX &amp; Product Design</h3>
+        <p>Master Figma, prototyping, human-centered design, user research and creative interface development.</p>
+        <a href="contactus.html" class="btn btn-warning w-100">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Course 9 -->
+    <div class="col-md-4">
+      <div class="card course-card p-3 shadow-lg">
+        <h3 class="text-warning">Mobile App Development</h3>
+        <p>Build Android &amp; iOS apps using Java, Kotlin, Swift and cross-platform tools like Flutter &amp; React Native.</p>
+        <a href="contactus.html" class="btn btn-warning w-100">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Course 10 -->
+    <div class="col-md-4">
+      <div class="card course-card p-3 shadow-lg">
+        <h3 class="text-warning">IT Project Management</h3>
+        <p>Learn Agile, Scrum, project planning, software lifecycle management and industry-standard PM tools.</p>
+        <a href="contactus.html" class="btn btn-warning w-100">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Course 11 -->
+    <div class="col-md-4">
+      <div class="card course-card p-3 shadow-lg">
+        <h3 class="text-warning">Digital Marketing &amp; SEO</h3>
+        <p>Master content strategy, Google SEO, social media marketing, analytics and brand management.</p>
+        <a href="contactus.html" class="btn btn-warning w-100">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Course 12 -->
+    <div class="col-md-4">
+      <div class="card course-card p-3 shadow-lg">
+        <h3 class="text-warning">Robotics &amp; Automation</h3>
+        <p>Learn robotics engineering, sensors, Arduino, automation control systems and industrial robotics.</p>
+        <a href="contactus.html" class="btn btn-warning w-100">Learn More</a>
+      </div>
+    </div>
+
+  </div> 
+</div> 
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

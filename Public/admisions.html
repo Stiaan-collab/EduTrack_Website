@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduTrack — Admissions</title>
+
+  <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+    rel="stylesheet"
+  >
+
+  <style>
+    body {
+      background-color: #0d0d0d;
+      color: #fff;
+      font-family: "Inter", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    * {
+      transition: 0.3s ease;
+    }
+
+    .custom-navbar {
+      background-color: #111;
+      padding: 15px 25px;
+      border-bottom: 1px solid #222;
+    }
+
+    .custom-navbar .navbar-brand img {
+      height: 55px;
+      width: auto;
+    }
+
+    .custom-navbar .nav-link {
+      color: #ccc;
+      font-weight: 500;
+      margin-right: 15px;
+    }
+
+    .custom-navbar .nav-link:hover {
+      color: #ff9500;
+    }
+
+    .custom-navbar .dropdown-menu {
+      background-color: #1a1a1a;
+      border: 1px solid #333;
+    }
+
+    .custom-navbar .dropdown-item {
+      color: #ccc;
+    }
+
+    .custom-navbar .dropdown-item:hover {
+      background-color: #ff9f1a;
+      color: #000;
+    }
+
+    header {
+      background-color: #111;
+      border-bottom: 2px solid #222;
+      padding: 60px 0;
+      text-align: center;
+    }
+
+    header h1 {
+      color: #ff9f1a;
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    header p {
+      color: #bbb;
+      font-size: 1.2rem;
+    }
+
+    .section {
+      padding: 60px 0;
+    }
+
+    .admission-box {
+      background-color: #1a1a1a;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 0 10px rgba(255, 159, 26, 0.15);
+    }
+
+    .admission-box h3 {
+      color: #ff9f1a;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .admission-box p,
+    .admission-box li {
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    /* FORM STYLES */
+    .form-box {
+      background-color: #1a1a1a;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 40px;
+      margin-top: 60px;
+      box-shadow: 0 0 12px rgba(255, 159, 26, 0.25);
+    }
+
+    .form-box h3 {
+      color: #ff9f1a;
+      font-weight: 700;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .form-control {
+      background-color: #111;
+      border: 1px solid #333;
+      color: #fff;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .form-control:focus {
+      border-color: #ff9f1a;
+      box-shadow: 0 0 8px rgba(255, 159, 26, 0.4);
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #ddd;
+    }
+
+    .btn-warning {
+      background-color: #ff9f1a;
+      border: none;
+      color: #000;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 12px 20px;
+      transition: 0.3s;
+    }
+
+   .btn-warning:hover {
+    background-color: #000;          
+    color: #ff9500;
+    box-shadow: 0 0 12px rgba(255, 159, 26, 0.7); 
+    transform: translateY(-2px);
+}
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #111; }
+    ::-webkit-scrollbar-thumb { background: #ff9f1a; border-radius: 10px; }
+
+    /* FILE UPLOAD STYLING */
+input[type="file"].form-control {
+    background-color: #111;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+input[type="file"].form-control::file-selector-button {
+    background-color: #ff9f1a;
+    color: #000;
+    border: none;
+    padding: 8px 15px;
+    margin-right: 10px;
+    margin-left: 2px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+input[type="file"].form-control::file-selector-button:hover {
+    background-color: #ffa733;
+    box-shadow: 0 0 8px rgba(255, 159, 26, 0.6);
+    transform: translateY(-1px);
+}
+
+
+input[type="file"].form-control::-webkit-file-upload-button {
+    color: #000;
+}
+
+input[type="file"].form-control:focus {
+    border-color: #ff9f1a;
+    box-shadow: 0 0 8px rgba(255, 159, 26, 0.4);
+}
+
+/* Adjust spacing to match other form controls */
+input[type="file"].form-control + label {
+    margin-top: 5px;
+    color: #ccc;
+}
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" href="index.html">
+      <img src="./images/Logo.png" alt="EduTrack Logo">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contactus.html">Contact Us</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-warning" href="#" role="button" data-bs-toggle="dropdown">
+            Services
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="courses.html">Courses</a></li>
+            <li><a class="dropdown-item" href="admissions.html">Admissions</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="d-flex">
+        <a href="login.html" class="btn btn-outline-warning me-2">Login</a>
+        <a href="register.html" class="btn btn-warning">Register</a>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<header>
+  <h1>Admissions</h1>
+  <p>Your future in technology starts here.</p>
+</header>
+
+<!-- INFO SECTIONS -->
+<div class="container section">
+
+  <!-- Requirements -->
+  <div class="admission-box mb-4">
+    <h3>Admission Requirements</h3>
+    <p>To apply at EduTrack, you need the following:</p>
+    <ul>
+      <li>✔ A valid ID or Passport</li>
+      <li>✔ Latest academic record or report</li>
+      <li>✔ Basic computer literacy</li>
+      <li>✔ Motivation letter (optional but recommended)</li>
+      <li>✔ Completed online application form</li>
+    </ul>
+  </div>
+
+  <!-- Steps -->
+  <div class="admission-box mb-4">
+    <h3>How to Apply</h3>
+    <p>Follow these steps to begin your journey with EduTrack:</p>
+    <ol>
+      <li>Fill out the online admissions form</li>
+      <li>Upload all required documents</li>
+      <li>Our admissions team will review your submission</li>
+      <li>You will be contacted within 48 hours</li>
+    </ol>
+  </div>
+
+  <!-- Why Us -->
+  <div class="admission-box mb-4">
+    <h3>Why Study With Us?</h3>
+    <p>At EduTrack, we prepare students for real-world IT careers through hands-on learning, expert instructors, and internationally aligned programs.</p>
+  </div>
+
+<!-- FORM -->
+<div class="form-box">
+  <h3>Apply for Admission</h3>
+
+  <form id="admissionForm">
+    <div class="row g-4">
+
+      <div class="col-md-6">
+        <label>Full Name</label>
+        <input type="text" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label>Email Address</label>
+        <input type="email" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label>Phone Number</label>
+        <input type="tel" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label>Preferred Course</label>
+        <select class="form-control" required>
+          <option value="">Select a course</option>
+          <option>Software Engineering</option>
+          <option>Cybersecurity</option>
+          <option>Data Science & AI</option>
+          <option>Cloud Computing</option>
+          <option>IT Support & Networking</option>
+          <option>Game Development</option>
+          <option>Artificial Intelligence Engineering</option>
+          <option>UI/UX & Product Design</option>
+          <option>Mobile App Development</option>
+          <option>IT Project Management</option>
+          <option>Digital Marketing & SEO</option>
+          <option>Robotics & Automation</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label>Enrollment Year</label>
+        <input type="number" class="form-control" placeholder="2025" min="2023" max="2030" required>
+      </div>
+
+      <div class="col-md-4">
+        <label>Study Mode</label>
+        <select class="form-control" required>
+          <option value="">Select study mode</option>
+          <option>Full-time</option>
+          <option>Part-time</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label>Intake</label>
+        <select class="form-control" required>
+          <option value="">Select intake month</option>
+          <option>January (First Intake)</option>
+          <option>July (Mid-Year Intake)</option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label>Upload ID / Passport</label>
+        <input type="file" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required>
+      </div>
+
+      <div class="col-md-6">
+        <label>Upload Academic Results</label>
+        <input type="file" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required>
+      </div>
+
+      <div class="col-12">
+        <label>Tell us about yourself (optional)</label>
+        <textarea class="form-control" rows="4" placeholder="Write a short motivation..."></textarea>
+      </div>
+
+      <div class="col-12 text-center mt-3">
+        <button type="submit" class="btn btn-warning btn-lg">Submit Application</button>
+      </div>
+
+    </div>
+  </form>
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  document.getElementById("admissionForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Admission form received.\nOur team will get in touch shortly.");
+    this.reset();
+  });
+</script>
+
+
+
+</body>
+</html>
